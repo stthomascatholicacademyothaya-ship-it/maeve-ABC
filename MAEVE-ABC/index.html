@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff8ed">
+  <meta name="description" content="Maeve ABC: Little Explorers — trace letters, meet countries and play offline.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Maeve ABC: Little Explorers</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Maeve ABC home" data-view="home">
+        <span class="brand-mark">M<span>✦</span></span>
+        <span><b>Maeve ABC</b><small>Little Explorers</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-pill" id="offlineStatus"><i></i> Ready to explore</span>
+        <button class="icon-button" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="view active" id="homeView">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">A LITTLE LETTER. A BIG WORLD.</p>
+            <h1>Ready for a<br><em>little adventure?</em></h1>
+            <p class="lead">Trace a letter, make a new friend, and discover somewhere wonderful.</p>
+            <button class="primary-button" data-view="alphabet">Let’s explore <span>→</span></button>
+            <div class="tiny-note">♡ No ads · No sign-up · Play offline</div>
+          </div>
+          <div class="hero-art" aria-label="Friendly alphabet characters and globe">
+            <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+            <div class="letter-friend friend-a">A<span class="eyes">● ●</span><i class="smile">⌣</i></div>
+            <div class="letter-friend friend-b">b<span class="eyes">● ●</span><i class="smile">⌣</i></div>
+            <div class="globe"><span>🌍</span><b>hello,<br>world!</b></div>
+            <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+          </div>
+        </div>
+        <div class="home-grid">
+          <button class="feature-card peach" data-view="alphabet"><span class="feature-icon">✍️</span><b>Trace the alphabet</b><small>Meet letters A to Z</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card mint" data-view="world"><span class="feature-icon">🌍</span><b>Explore the world</b><small>Discover countries</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card lilac" data-view="games"><span class="feature-icon">🧩</span><b>Play little games</b><small>Learn as you play</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card butter" data-view="progress"><span class="feature-icon">⭐</span><b>My discoveries</b><small>Your stars and badges</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="progress-strip"><div><span class="eyebrow">YOUR ADVENTURE SO FAR</span><b id="homeProgress">0 of 26 letters explored</b></div><div class="progress-track"><span id="homeProgressBar"></span></div><span class="progress-emoji">🌱</span></div>
+      </section>
+
+      <section class="view" id="alphabetView">
+        <div class="section-heading"><div><p class="eyebrow">LETTER FRIENDS</p><h2>Choose a letter</h2><p>Every letter has a little adventure waiting.</p></div><button class="text-button" data-view="home">← Home</button></div>
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+      </section>
+
+      <section class="view" id="traceView">
+        <div class="section-heading trace-heading"><div><p class="eyebrow" id="traceEyebrow">LETTER ADVENTURE</p><h2 id="traceTitle">Let's trace A!</h2><p id="tracePrompt">Follow the dotted path with your finger or mouse.</p></div><button class="text-button" data-view="alphabet">← All letters</button></div>
+        <div class="trace-layout">
+          <div class="trace-card">
+            <div class="trace-toolbar"><span class="mode-label">✦ TRACE TIME</span><div class="case-switch"><button class="case-button selected" data-case="upper">ABC</button><button class="case-button" data-case="lower">abc</button></div></div>
+            <div class="canvas-wrap"><canvas id="traceCanvas" aria-label="Letter tracing area. Click and drag with a mouse or trace with your finger."></canvas><div class="canvas-hint" id="canvasHint">Start anywhere on the dotted letter ✨</div></div>
+            <div class="trace-actions"><button class="soft-button" id="clearTrace">↻ Try again</button><button class="primary-button" id="traceHelp">Show me how <span>✦</span></button></div>
+            <p class="input-hint">☝️ Finger · 🖱️ Mouse · ✏️ Stylus — all welcome!</p>
+          </div>
+          <aside class="trace-side">
+            <div class="letter-preview" id="letterPreview"><span id="previewLetter">A</span><div class="googly"><i></i><i></i></div></div>
+            <div class="side-note"><span>💛</span><b>There’s no rush!</b><p>Letters can look a little different. Keep exploring and have fun.</p></div>
+            <div class="side-note progress-note"><span>⭐</span><b id="traceStars">0 stars collected</b><p>Every new letter is a wonderful achievement.</p></div>
+          </aside>
+        </div>
+        <div class="completion-panel hidden" id="completionPanel"><div class="confetti">🎉 ✨ 🌈</div><h2>You did it!</h2><p id="completionMessage">Your letter friend is ready to explore.</p><div class="completion-actions"><button class="soft-button" id="visitCountry">Discover the country →</button><button class="primary-button" id="nextLetter">Next letter ✦</button></div></div>
+      </section>
+
+      <section class="view" id="worldView">
+        <div class="section-heading"><div><p class="eyebrow">AROUND OUR WONDERFUL WORLD</p><h2>Where shall we go?</h2><p>Pick a letter to discover a country, a flag and something amazing.</p></div><button class="text-button" data-view="home">← Home</button></div>
+        <div class="world-feature" id="worldFeature"><div class="world-big-emoji">🌍</div><div><span class="eyebrow">YOUR PASSPORT TO DISCOVERY</span><h3>26 little journeys</h3><p>From deserts to rainforests, there is so much to see.</p></div></div>
+        <div class="country-grid" id="countryGrid"></div>
+      </section>
+
+      <section class="view" id="countryView">
+        <button class="text-button back-country" data-view="world">← World explorer</button>
+        <div class="country-detail" id="countryDetail"></div>
+      </section>
+
+      <section class="view" id="gamesView">
+        <div class="section-heading"><div><p class="eyebrow">PLAY & LEARN</p><h2>Little games</h2><p>Try a game. Every try is a great try!</p></div><button class="text-button" data-view="home">← Home</button></div>
+        <div class="game-card"><div class="game-art">🔎</div><div><span class="eyebrow">GAME 01 · LETTER DETECTIVE</span><h3>Find the letter!</h3><p>Can you spot the letter that matches the sound?</p><button class="primary-button" id="startFindGame">Let’s play →</button></div></div>
+        <div class="game-card"><div class="game-art">🧠</div><div><span class="eyebrow">GAME 02 · MEMORY MATCH</span><h3>Letter pairs</h3><p>Find matching uppercase and lowercase letters.</p><button class="soft-button" id="startMatchGame">Play memory →</button></div></div>
+        <div class="game-area hidden" id="gameArea"></div>
+      </section>
+
+      <section class="view" id="progressView">
+        <div class="section-heading"><div><p class="eyebrow">YOUR LITTLE PASSPORT</p><h2>Look how far you’ve come!</h2><p>Every letter you meet is something to celebrate.</p></div><button class="text-button" data-view="home">← Home</button></div>
+        <div class="stats-row"><div class="stat-card"><span>⭐</span><b id="statStars">0</b><small>Stars earned</small></div><div class="stat-card"><span>🔤</span><b id="statLetters">0 / 26</b><small>Letters explored</small></div><div class="stat-card"><span>🌍</span><b id="statCountries">0</b><small>Places discovered</small></div></div>
+        <div class="badge-panel"><h3>My badges</h3><div id="badgeList" class="badge-list"><p>Your first badge is waiting. Trace a letter to earn it!</p></div></div>
+        <div class="badge-panel"><h3>Letters I’ve met</h3><div id="progressAlphabet" class="alphabet-grid compact"></div></div>
+        <button class="reset-button" id="resetProgress">Reset my adventure progress</button>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="section-heading"><div><p class="eyebrow">GROWN-UP CORNER</p><h2>Little settings</h2><p>Make the adventure feel just right.</p></div><button class="text-button" data-view="home">← Home</button></div>
+        <div class="settings-card"><label class="setting-row"><span><b>Sound effects</b><small>Cheerful little sounds</small></span><input type="checkbox" id="effectsSetting" checked></label><label class="setting-row"><span><b>Spoken narration</b><small>Read letter and country names aloud</small></span><input type="checkbox" id="voiceSetting" checked></label><label class="setting-row"><span><b>Tracing guide</b><small>Show gentle tracing hints</small></span><input type="checkbox" id="guideSetting" checked></label><p class="privacy-note">🔒 This app keeps progress on this device. No account, advertising, tracking or external data collection is built in.</p></div>
+        <p class="tiny-note">Maeve ABC: Little Explorers · Made with love for little learners ♡</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small>Home</small></button>
+      <button class="nav-item" data-view="alphabet"><span>🔤</span><small>Letters</small></button>
+      <button class="nav-item" data-view="world"><span>🌍</span><small>World</small></button>
+      <button class="nav-item" data-view="games"><span>🧩</span><small>Play</small></button>
+      <button class="nav-item" data-view="progress"><span>⭐</span><small>Me</small></button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body>
+</html>
