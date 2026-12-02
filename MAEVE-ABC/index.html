@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff8ed">
+  <meta name="description" content="Maeve ABC: Little Explorers. Trace letters and numbers, meet countries and play offline.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Maeve ABC: Little Explorers</title>
+</head>
+<body>
+<svg id="iconSprite" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.500 12 4l9 7.500"/><path d="M5.500 10v10h4.500v-6h4v6h4.500V10"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/></symbol>
+<symbol id="i-letterA" viewBox="0 0 24 24"><path d="M5 20 12 4l7 16"/><path d="M8 14h8"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3.500 3.500 3.500 14.500 0 18"/><path d="M12 3c-3.500 3.500-3.500 14.500 0 18"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 114 0v2h4v4h-2a2 2 0 100 4h2v4h-4v-2a2 2 0 10-4 0v2H6v-4h2a2 2 0 100-4H6V6h4z"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r=".6" fill="currentColor"/><circle cx="15" cy="9" r=".6" fill="currentColor"/><circle cx="12" cy="12" r=".6" fill="currentColor"/><circle cx="9" cy="15" r=".6" fill="currentColor"/><circle cx="15" cy="15" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z" fill="currentColor"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v1a4 4 0 004 4"/><path d="M16 6h4v1a4 4 0 01-4 4"/><path d="M12 13v4"/><path d="M8 21h8"/><path d="M9 17h6"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 9a4 4 0 010 6"/><path d="M19 6.500a8 8 0 010 11"/></symbol>
+<symbol id="i-speaker-off" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M17 9l5 6"/><path d="M22 9l-5 6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.300 5.700"/><path d="M20 4v7h-7"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z" fill="currentColor"/><path d="M19 16v4M17 18h4"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.400-8.500-9A4.500 4.500 0 0112 7a4.500 4.500 0 018.500 4c-1.500 4.600-8.500 9-8.500 9z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+<symbol id="i-mountain" viewBox="0 0 24 24"><path d="M2 20l7-12 4 6 3-4 6 10z"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M3 21h18"/><path d="M9.500 21v-6h5v6"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c3-3 5 3 8 0s5 3 8 0 3 0 4 0"/><path d="M2 15c3-3 5 3 8 0s5 3 8 0 3 0 4 0"/></symbol>
+<symbol id="i-castle" viewBox="0 0 24 24"><path d="M4 21V8h3v3h3V8h4v3h3V8h3v13z"/><path d="M10 21v-4a2 2 0 014 0v4"/></symbol>
+<symbol id="i-paw" viewBox="0 0 24 24"><circle cx="6.500" cy="10" r="1.800"/><circle cx="17.500" cy="10" r="1.800"/><circle cx="9.500" cy="5.500" r="1.800"/><circle cx="14.500" cy="5.500" r="1.800"/><path d="M12 12c-3 0-5 3-5 5.500 0 2 2 2.500 5 1.500 3 1 5 .5 5-1.500 0-2.500-2-5.500-5-5.500z"/></symbol>
+<symbol id="i-desert" viewBox="0 0 24 24"><circle cx="17" cy="6.500" r="2.500"/><path d="M2 19c3-7 7-7 10 0"/><path d="M10 19c2-4 5-4 8 0"/><path d="M2 21.500h20"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.500-6-11a6 6 0 0112 0c0 5.500-6 11-6 11z"/><circle cx="12" cy="10" r="2"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs>
+</svg>
+
+  <noscript><p style="padding:24px;font-family:sans-serif">Maeve ABC needs JavaScript to play.</p></noscript>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Maeve ABC home" data-view="home">
+        <span class="brand-mark">M</span>
+        <span class="brand-text"><b>Maeve ABC</b><small>Little Explorers</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-pill" id="offlineStatus" role="status"><i></i> Ready</span>
+        <button class="round-btn" id="soundToggle" type="button" aria-label="Sound effects" aria-pressed="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-speaker"/></svg></button>
+        <button class="round-btn" type="button" data-view="settings" aria-label="Grown-up corner"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="view active" id="homeView" aria-label="Home">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1>Ready to <em>play?</em></h1>
+            <p class="lead">Trace letters, meet new friends and explore the world.</p>
+            <div class="hero-actions">
+              <button class="big-btn" type="button" data-view="alphabet"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span>Let’s play</span></button>
+              <button class="listen" type="button" data-say="Hello! Let's play. Tap a big picture to start." aria-label="Listen" ><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-speaker"/></svg></button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+            <div class="hero-mascot" id="heroMascot"></div>
+            <div class="letter-friend friend-a">A<span class="eye e1"></span><span class="eye e2"></span></div>
+            <div class="letter-friend friend-b">b<span class="eye e1"></span><span class="eye e2"></span></div>
+            <div class="letter-friend friend-c">3<span class="eye e1"></span><span class="eye e2"></span></div>
+            <span class="spark s1"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg></span><span class="spark s2"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span><span class="spark s3"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-sparkle"/></svg></span>
+          </div>
+        </div>
+        <div class="home-grid">
+          <button class="feature-card peach" type="button" data-view="alphabet" data-say="Letters"><svg class="icon feature-icon" aria-hidden="true" focusable="false"><use href="#i-pencil"/></svg><b>Letters</b></button>
+          <button class="feature-card sky" type="button" data-view="numbers" data-say="Numbers"><svg class="icon feature-icon" aria-hidden="true" focusable="false"><use href="#i-dice"/></svg><b>Numbers</b></button>
+          <button class="feature-card mint" type="button" data-view="world" data-say="World"><svg class="icon feature-icon" aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><b>World</b></button>
+          <button class="feature-card lilac" type="button" data-view="games" data-say="Games"><svg class="icon feature-icon" aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg><b>Games</b></button>
+          <button class="feature-card butter" type="button" data-view="progress" data-say="My stars"><svg class="icon feature-icon" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><b>My stars</b></button>
+        </div>
+        <div class="progress-strip" aria-label="Your progress">
+          <svg class="icon strip-star" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>
+          <div class="strip-text"><b id="homeProgress">0 of 26 letters</b><div class="progress-track"><span id="homeProgressBar"></span></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="alphabetView" aria-label="Letters">
+        <div class="section-heading"><button class="back-btn" type="button" data-view="home"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><span>Home</span></button><div class="heading-text"><h2>Pick a letter</h2></div><button class="listen" type="button" data-say="Pick a letter to trace." aria-label="Listen" ><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-speaker"/></svg></button></div>
+        <div class="tile-grid" id="alphabetGrid"></div>
+      </section>
+
+      <section class="view" id="numbersView" aria-label="Numbers">
+        <div class="section-heading"><button class="back-btn" type="button" data-view="home"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><span>Home</span></button><div class="heading-text"><h2>Pick a number</h2></div><button class="listen" type="button" data-say="Pick a number to trace." aria-label="Listen" ><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-speaker"/></svg></button></div>
+        <div class="tile-grid digits" id="numberGrid"></div>
+      </section>
+
+      <section class="view" id="traceView" aria-label="Tracing">
+        <div class="section-heading"><button class="back-btn" type="button" data-view="alphabet"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><span>All</span></button><div class="heading-text"><p class="eyebrow" id="traceEyebrow">LETTER A</p><h2 id="traceTitle">Let’s trace A!</h2></div><button class="listen" type="button" id="traceListen" aria-label="Listen"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-speaker"/></svg></button></div>
+        <div class="trace-layout">
+          <div class="trace-card">
+            <div class="trace-toolbar">
+              <p class="step-label" id="stepLabel" aria-live="polite">Start at the dot</p>
+              <div class="case-switch" id="caseSwitch" role="group" aria-label="Letter case">
+                <button class="case-button selected" type="button" data-case="upper" aria-pressed="true" aria-label="Capital letter">A</button>
+                <button class="case-button" type="button" data-case="lower" aria-pressed="false" aria-label="Small letter">a</button>
+              </div>
+            </div>
+            <div class="canvas-wrap"><canvas id="traceCanvas" role="img" aria-label="Tracing area. Draw along the dotted letter with a finger, mouse or stylus."></canvas></div>
+            <p class="canvas-hint" id="canvasHint" aria-live="polite">Follow the dots</p>
+            <div class="trace-actions">
+              <button class="soft-button" type="button" id="traceHelp"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-play"/></svg><span>Show me</span></button>
+              <button class="soft-button" type="button" id="clearTrace"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg><span>Again</span></button>
+            </div>
+          </div>
+          <aside class="trace-side">
+            <div class="letter-preview" id="letterPreview"><span id="previewLetter">A</span><i class="eye e1"></i><i class="eye e2"></i></div>
+            <div class="side-chip"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-star"/></svg><b id="traceStars">0</b><span>stars</span></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="worldView" aria-label="World">
+        <div class="section-heading"><button class="back-btn" type="button" data-view="home"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><span>Home</span></button><div class="heading-text"><h2>Where shall we go?</h2></div><button class="listen" type="button" data-say="Where shall we go? Pick a place." aria-label="Listen" ><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-speaker"/></svg></button></div>
+        <div class="country-grid" id="countryGrid"></div>
+      </section>
+
+      <section class="view" id="countryView" aria-label="Country">
+        <div class="section-heading"><button class="back-btn" type="button" data-view="world"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><span>World</span></button></div>
+        <div class="country-detail" id="countryDetail"></div>
+      </section>
+
+      <section class="view" id="gamesView" aria-label="Games">
+        <div class="section-heading"><button class="back-btn" type="button" data-view="home"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><span>Home</span></button><div class="heading-text"><h2>Games</h2></div><button class="listen" type="button" data-say="Pick a game to play." aria-label="Listen" ><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-speaker"/></svg></button></div>
+        <div class="game-list">
+          <button class="game-card" type="button" id="startFindGame"><svg class="icon game-icon" aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg><span><b>Find the letter</b><small>Tap the matching letter</small></span><svg class="icon go" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button>
+          <button class="game-card" type="button" id="startMatchGame"><svg class="icon game-icon" aria-hidden="true" focusable="false"><use href="#i-letterA"/></svg><span><b>Big and small</b><small>Match capital and small letters</small></span><svg class="icon go" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button>
+          <button class="game-card" type="button" id="startCountGame"><svg class="icon game-icon" aria-hidden="true" focusable="false"><use href="#i-dice"/></svg><span><b>Count the stars</b><small>How many can you see?</small></span><svg class="icon go" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button>
+        </div>
+        <div class="game-area hidden" id="gameArea"></div>
+      </section>
+
+      <section class="view" id="progressView" aria-label="My stars">
+        <div class="section-heading"><button class="back-btn" type="button" data-view="home"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><span>Home</span></button><div class="heading-text"><h2>My stars</h2></div></div>
+        <div class="stats-row">
+          <div class="stat-card"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-star"/></svg><b id="statStars">0</b><small>Stars</small></div>
+          <div class="stat-card"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-letterA"/></svg><b id="statLetters">0 / 26</b><small>Letters</small></div>
+          <div class="stat-card"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-dice"/></svg><b id="statNumbers">0 / 10</b><small>Numbers</small></div>
+          <div class="stat-card"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><b id="statCountries">0</b><small>Places</small></div>
+        </div>
+        <div class="panel"><h3>My badges</h3><div id="badgeList" class="badge-list"></div></div>
+        <div class="panel"><h3>Letters I’ve traced</h3><div id="progressAlphabet" class="tile-grid compact"></div></div>
+      </section>
+
+      <section class="view" id="settingsView" aria-label="Grown-up corner">
+        <div class="section-heading"><button class="back-btn" type="button" data-view="home"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-left"/></svg><span>Home</span></button><div class="heading-text"><p class="eyebrow">GROWN-UP CORNER</p><h2>Settings</h2></div></div>
+        <div class="panel settings-card">
+          <label class="setting-row"><span><b>Sound effects</b><small>Cheerful little sounds</small></span><input type="checkbox" id="effectsSetting" role="switch"></label>
+          <label class="setting-row"><span><b>Spoken guide</b><small>Read prompts, letters and places aloud</small></span><input type="checkbox" id="voiceSetting" role="switch"></label>
+          <label class="setting-row"><span><b>Tracing guide</b><small>Show the dotted path and hints</small></span><input type="checkbox" id="guideSetting" role="switch"></label>
+          <div class="backup-actions"><button class="soft-button" type="button" id="exportProgress">Save backup</button><button class="soft-button" type="button" id="importProgressButton">Restore backup</button><input id="importProgressFile" type="file" accept="application/json,.json" hidden></div>
+          <p class="privacy-note"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-lock"/></svg><span>Progress stays on this device. No account, ads, tracking or data collection. Save a backup before clearing browser data or changing device.</span></p>
+          <button class="reset-button" type="button" id="resetProgress">Reset all progress</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" type="button" data-view="home"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-home"/></svg><small>Home</small></button>
+      <button class="nav-item" type="button" data-view="alphabet"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-pencil"/></svg><small>Letters</small></button>
+      <button class="nav-item" type="button" data-view="numbers"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-dice"/></svg><small>Numbers</small></button>
+      <button class="nav-item" type="button" data-view="world"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><small>World</small></button>
+      <button class="nav-item" type="button" data-view="games"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-puzzle"/></svg><small>Games</small></button>
+      <button class="nav-item" type="button" data-view="progress"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-star"/></svg><small>Stars</small></button>
+    </nav>
+  </div>
+
+  <div class="win" id="winOverlay" hidden role="dialog" aria-labelledby="winTitle">
+    <div class="win-card">
+      <div class="win-mascot" id="winMascot"></div>
+      <div class="win-glyph" id="winGlyph">A</div>
+      <h2 id="winTitle">You did it!</h2>
+      <div class="win-stars" aria-hidden="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-star"/></svg></div>
+      <p id="completionMessage"></p>
+      <div class="win-actions">
+        <button class="soft-button" type="button" id="winAgain"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-refresh"/></svg><span>Again</span></button>
+        <button class="soft-button" type="button" id="visitCountry"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span>Visit</span></button>
+        <button class="big-btn" type="button" id="nextLetter"><span>Next</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="gateDialog" class="gate-dialog" aria-labelledby="gateTitle">
+    <form method="dialog">
+      <h2 id="gateTitle">Grown-up check</h2>
+      <p id="gateQuestion"></p>
+      <input id="gateAnswer" type="text" inputmode="numeric" autocomplete="off" aria-labelledby="gateQuestion">
+      <div class="gate-actions"><button class="soft-button" value="cancel">Cancel</button><button class="big-btn small" value="ok">Continue</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
